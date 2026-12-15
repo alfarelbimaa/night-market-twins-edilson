@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Market Twins — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1>The Night Market Twins</h1>
+      <p>Two pictures. One is lying. Find every difference.</p>
+    </div>
+  </div>
+  <div id="counter" role="status" aria-label="Differences remaining">
+    <strong id="remain-count">8</strong>
+    <span>differences<br>remain</span>
+  </div>
+  <div class="hud-stats">
+    <div class="stat"><label>Found</label><strong id="found-count">0 / 8</strong></div>
+    <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+    <div class="stat"><label>Combo</label><strong id="combo">×1</strong></div>
+    <div class="stat"><label>Time</label><strong id="clock">5:00</strong></div>
+  </div>
+</header>
+
+<div id="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+
+<nav id="controls" aria-label="Game controls">
+  <div id="scene-tabs" role="tablist" aria-label="Scenes"></div>
+  <div class="control-group" aria-label="Difficulty">
+    <button class="diff-btn" data-diff="gentle">Gentle · 5</button>
+    <button class="diff-btn active" data-diff="classic">Classic · 8</button>
+    <button class="diff-btn" data-diff="expert">Expert · 12</button>
+  </div>
+  <div class="control-group">
+    <button id="hint-btn">💡 Hint <span id="hint-count">(3)</span></button>
+    <button id="zoom-btn" aria-pressed="false">🔍 Zoom lens</button>
+    <button id="pause-btn">⏸ Pause</button>
+    <button id="sound-btn" aria-pressed="true">🔊 Sound</button>
+    <button id="new-btn">↻ New hunt</button>
+  </div>
+</nav>
+
+<main id="stage">
+  <figure class="panel-wrap">
+    <figcaption><span class="panel-tag">LEFT</span> The honest picture</figcaption>
+    <canvas id="panel-left" width="560" height="420" tabindex="0"
+      aria-label="Left picture. Click a difference, or move the reticle with arrow keys and press Enter."></canvas>
+  </figure>
+  <div id="versus" aria-hidden="true">≠</div>
+  <figure class="panel-wrap">
+    <figcaption><span class="panel-tag alt">RIGHT</span> The twin, with secrets</figcaption>
+    <canvas id="panel-right" width="560" height="420" tabindex="0"
+      aria-label="Right picture. Click a difference, or move the reticle with arrow keys and press Enter."></canvas>
+  </figure>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">Every secret found</h2>
+      <p id="overlay-body"></p>
+      <div id="overlay-stars" aria-hidden="true"></div>
+      <div class="overlay-actions">
+        <button id="overlay-next">Next scene →</button>
+        <button id="overlay-replay">Play this scene again</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+
+<footer id="bottombar">
+  <div id="pips" aria-label="Progress"></div>
+  <p id="howto">
+    Click either picture where they disagree · wrong clicks cost 8 seconds ·
+    <kbd>←↑↓→</kbd> move reticle · <kbd>Enter</kbd> mark · <kbd>H</kbd> hint ·
+    <kbd>Z</kbd> zoom · <kbd>P</kbd> pause · <kbd>1–6</kbd> scene
+  </p>
+  <p id="best-line"></p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
